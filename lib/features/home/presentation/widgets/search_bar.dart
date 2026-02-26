@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:task/features/auth/presentation/controller/auth_controller.dart';
+import 'package:task/features/auth/presentation/screens/profile_screen.dart';
 
 class CustomSearchAppBar extends StatelessWidget
     implements PreferredSizeWidget {
   final TextEditingController? controller;
   final Function(String)? onChanged;
 
-  const CustomSearchAppBar({super.key, this.controller, this.onChanged});
+  CustomSearchAppBar({super.key, this.controller, this.onChanged});
 
   @override
   Size get preferredSize => const Size.fromHeight(60);
+
+  final authController = Get.put(AuthController());
 
   @override
   Widget build(BuildContext context) {
@@ -21,10 +26,24 @@ class CustomSearchAppBar extends StatelessWidget
         child: Padding(
           padding: const EdgeInsets.only(top: 5),
           child: Row(
+            spacing: 10,
             children: [
               IconButton(
-                onPressed: () {},
-                icon: const Icon(Icons.menu, color: Colors.pink),
+                onPressed: () {
+                  Future.microtask((){
+                    
+                  authController.fetchUser(1);
+                  });
+                  Get.to(ProfileScreen());
+                },
+                icon: Container(
+                  padding: EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.pink),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.person, color: Colors.pink),
+                ),
               ),
               Expanded(
                 child: SizedBox(

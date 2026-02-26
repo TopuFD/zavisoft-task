@@ -38,6 +38,7 @@ class HomeController extends GetxController with GetSingleTickerProviderStateMix
     isLoading(false);
   }
 
+  @override
   Future<void> refresh() async {
     await fetchProducts();
   }

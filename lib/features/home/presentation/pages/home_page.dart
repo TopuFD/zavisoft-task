@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task/features/home/presentation/widgets/home_top_body.dart';
@@ -22,12 +21,12 @@ class HomePage extends StatelessWidget {
         }
         return RefreshIndicator(
           onRefresh: controller.refresh,
+
+          notificationPredicate: (notification) => notification.depth == 2,
           child: NestedScrollView(
             controller: controller.scrollController,
             headerSliverBuilder: (context, innerBoxIsScrolled) => [
-              SliverToBoxAdapter(
-                child: HomeTopBody(),
-              ),
+              SliverToBoxAdapter(child: HomeTopBody()),
               SliverPersistentHeader(
                 pinned: true,
                 delegate: _TabBarDelegate(
@@ -48,7 +47,12 @@ class HomePage extends StatelessWidget {
               ),
             ],
             body: Padding(
-              padding: const EdgeInsets.only(left: 10,top: 5,right: 10,bottom: 20),
+              padding: const EdgeInsets.only(
+                left: 10,
+                top: 5,
+                right: 10,
+                bottom: 20,
+              ),
               child: TabBarView(
                 controller: controller.tabController,
                 children: [
@@ -68,7 +72,7 @@ class HomePage extends StatelessWidget {
   Widget grid(List list) {
     return GridView.builder(
       padding: const EdgeInsets.all(8),
-      gridDelegate:  SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         crossAxisSpacing: 10,
         mainAxisSpacing: 10,
