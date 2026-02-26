@@ -1,4 +1,4 @@
-# Daraz Style Product Listing (Flutter)
+# Task Overview
 This task was mainly focused on handling scroll behavior and gesture coordination rather than only building the UI.
 In this implementation, I made sure that there is exactly **one vertical scrollable** in the entire screen while still supporting:
 
